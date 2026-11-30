@@ -50,7 +50,7 @@ const produtos = [
             `${photoCardBase} 2.jpg`,
             `${photoCardBase} 3.jpg`
         ],
-        preco: 14,
+        preco: 15,
         observacao: "A foto escolhida será enviada junto com o pedido."
     },
     { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 10 },
