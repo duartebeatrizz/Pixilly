@@ -138,13 +138,8 @@ body.carrinho-aberto {
 }
 
 @keyframes entrarCarrinho {
-    from {
-        transform: translateX(100%);
-    }
-
-    to {
-        transform: translateX(0);
-    }
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
 }
 
 .carrinho-cabecalho {
@@ -216,6 +211,12 @@ body.carrinho-aberto {
     font-weight: bold;
 }
 
+.carrinho-item-info small {
+    display: block;
+    color: var(--gray);
+    margin-top: 4px;
+}
+
 .carrinho-item-controles {
     display: flex;
     align-items: center;
@@ -258,13 +259,52 @@ body.carrinho-aberto {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     font-size: 16px;
 }
 
 .carrinho-total strong {
     color: var(--pink-dark);
     font-size: 22px;
+}
+
+.pix-info {
+    background: var(--pink-soft);
+    border: 1px solid #FFE0EC;
+    border-radius: 14px;
+    padding: 13px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.pix-info > span {
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.pix-info p {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 8px;
+}
+
+.pix-info strong {
+    display: block;
+    color: var(--text);
+    margin: 5px 0 8px;
+    letter-spacing: 1px;
+}
+
+.pix-info button {
+    border: none;
+    background: white;
+    color: var(--pink-dark);
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
 .botao-finalizar {
@@ -357,7 +397,7 @@ body.carrinho-aberto {
     transform: translateY(-3px);
 }
 
-/* MASCOTE */
+/* MASCOTE - VERSÃO ANTIGA */
 
 .banner-mascote {
     position: relative;
@@ -493,6 +533,7 @@ body.carrinho-aberto {
     object-fit: cover;
     display: block;
     cursor: zoom-in;
+    touch-action: pan-y;
 }
 
 .galeria-seta {
