@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pixilly: chaveiros e marcadores de página feitos com carinho.">
+    <title>Pixilly | Pequenos pixels, grandes ideias!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="#inicio" class="logo">
+            <span class="logo-simbolo">♡</span>
+            Pixilly<span class="logo-ponto">.</span>
+        </a>
+
+        <nav class="menu">
+            <a href="#inicio">Início</a>
+            <a href="#produtos">Catálogo</a>
+            <a href="#encomenda">Personalizados</a>
+            <a href="#sobre">Sobre</a>
+        </nav>
+
+        <button type="button" class="botao-carrinho" id="abrir-carrinho">
+            🛒 Carrinho
+            <span id="contador-carrinho">0</span>
+        </button>
+    </header>
+
+    <!-- JANELA DO CARRINHO -->
+    <div class="carrinho-modal" id="carrinho-modal" aria-hidden="true">
+        <div class="carrinho-fundo" id="fechar-carrinho-fundo"></div>
+
+        <section class="carrinho-painel" role="dialog" aria-modal="true" aria-labelledby="titulo-carrinho">
+
+            <div class="carrinho-cabecalho">
+                <div>
+                    <span class="detalhe-rosa">♡ SEUS FAVORITOS ♡</span>
+                    <h2 id="titulo-carrinho">Meu carrinho</h2>
+                </div>
+
+                <button type="button" class="fechar-carrinho" id="fechar-carrinho" aria-label="Fechar carrinho">
+                    ×
+                </button>
+            </div>
+
+            <div class="carrinho-itens" id="carrinho-itens">
+                <p class="carrinho-vazio">
+                    Seu carrinho está vazio! ♡
+                    <br>
+                    Que tal escolher algum produtinho?
+                </p>
+            </div>
+
+            <div class="carrinho-rodape">
+                <div class="carrinho-total">
+                    <span>Total:</span>
+                    <strong id="carrinho-total">R$ 0,00</strong>
+                </div>
+
+                <button type="button" class="botao-principal botao-finalizar" id="enviar-pedido">
+                    Enviar pedido pelo WhatsApp ♡
+                </button>
+
+                <button type="button" class="continuar-comprando" id="continuar-comprando">
+                    Continuar comprando
+                </button>
+            </div>
+
+        </section>
+    </div>
+
+    <main>
+
+        <!-- BANNER -->
+        <section class="banner" id="inicio">
+            <div class="banner-conteudo">
+                <span class="etiqueta">♡ UM MUNDO DE CRIATIVIDADE ♡</span>
+
+                <h1>
+                    Pequenos pixels,<br>
+                    <span>grandes ideias!</span>
+                </h1>
+
+                <p>
+                    Chaveirinhos fofos e marcadores de página
+                    cheios de personalidade, feitos para você!
+                </p>
+
+                <a href="#produtos" class="botao-principal">
+                    Ver catálogo ♡
+                </a>
+            </div>
+
+            <div class="banner-mascote">
+                <div class="mascote-circulo">
+                    <img
+                        src="Pixilly%20Logo.gif"
+                        alt="Logo animada da Pixilly com seu mascote"
+                        style="width: 260%; height: 260%; object-fit: contain;"
+                    >
+                </div>
+
+                <span class="coracao coracao-1">♡</span>
+                <span class="coracao coracao-2">✦</span>
+                <span class="coracao coracao-3">♡</span>
+            </div>
+        </section>
+
+        <!-- DIFERENCIAIS -->
+        <section class="diferenciais">
+            <div class="diferencial">
+                <span>🎀</span>
+                <div>
+                    <h3>Feitos à mão</h3>
+                    <p>Cada detalhe importa!</p>
+                </div>
+            </div>
+
+            <div class="diferencial">
+                <span>💗</span>
+                <div>
+                    <h3>Personalizados</h3>
+                    <p>Do seu jeitinho.</p>
+                </div>
+            </div>
+
+            <div class="diferencial">
+                <span>✨</span>
+                <div>
+                    <h3>Cheios de carinho</h3>
+                    <p>Pequenos detalhes especiais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section class="produtos" id="produtos">
+
+            <div class="titulo-secao">
+                <span class="detalhe-rosa">♡ NOSSOS PRODUTOS ♡</span>
+                <h2>Escolha seu favorito!</h2>
+                <p>Encontre seu próximo favorito na Pixilly.</p>
+            </div>
+
+            <div class="grade-produtos" id="grade-produtos"></div>
+
+        </section>
+
+        <!-- ENCOMENDA PERSONALIZADA -->
+        <section class="encomenda" id="encomenda">
+
+            <div class="titulo-secao">
+                <span class="detalhe-rosa">♡ DO SEU JEITINHO ♡</span>
+                <h2>Não encontrou o que procurava?</h2>
+                <p>
+                    Conte sua ideia para a gente! Você pode enviar
+                    referências e pedir um produto personalizado.
+                </p>
+            </div>
+
+            <form id="form-encomenda" class="form-encomenda">
+
+                <div class="campo">
+                    <label for="nome-cliente">Seu nome</label>
+                    <input
+                        type="text"
+                        id="nome-cliente"
+                        placeholder="Como podemos te chamar?"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="fotos-encomenda">Fotos de referência</label>
+
+                    <label for="fotos-encomenda" class="botao-upload">
+                        <span>＋</span>
+                        Escolher fotos do personagem
+                    </label>
+
+                    <input
+                        type="file"
+                        id="fotos-encomenda"
+                        accept="image/*"
+                        multiple
+                    >
+
+                    <small>
+                        Você pode selecionar mais de uma imagem.
+                    </small>
+
+                    <div id="preview-fotos" class="preview-fotos"></div>
+                </div>
+
+                <div class="campo">
+                    <label>Qual tamanho você deseja?</label>
+
+                    <div class="opcoes-tamanho">
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="Pequeno" required>
+                            <span>♡ Pequeno</span>
+                        </label>
+
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="Médio">
+                            <span>♡ Médio</span>
+                        </label>
+
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="Grande">
+                            <span>♡ Grande</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="observacoes">
+                        Observações sobre sua encomenda
+                    </label>
+
+                    <textarea
+                        id="observacoes"
+                        rows="5"
+                        placeholder="Conte como você imaginou seu produto: cores, detalhes, personagem e outras ideias..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="botao-principal botao-encomenda">
+                    Enviar minha ideia pelo WhatsApp ♡
+                </button>
+
+                <p class="aviso-fotos">
+                    Depois de abrir o WhatsApp, envie também as fotos
+                    selecionadas para que possamos ver suas referências.
+                </p>
+
+            </form>
+        </section>
+
+        <!-- SOBRE -->
+        <section class="sobre" id="sobre">
+            <div class="sobre-detalhe">♡</div>
+
+            <div class="sobre-conteudo">
+                <span class="detalhe-rosa">UM POUQUINHO SOBRE NÓS</span>
+
+                <h2>Bem-vindo ao mundo Pixilly!</h2>
+
+                <p>
+                    A Pixilly nasceu da criatividade e do amor por
+                    pequenos detalhes. Criamos produtos com cores,
+                    personalidade e muito carinho.
+                </p>
+
+                <p>
+                    Porque acreditamos que pequenos pixels podem
+                    transformar qualquer acessório em algo especial!
+                </p>
+
+                <strong>Pequenos pixels, grandes ideias! ♡</strong>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer id="contato">
+        <a href="#inicio" class="logo logo-rodape">
+            Pixilly<span class="logo-ponto">.</span>
+        </a>
+
+        <p>Pequenos pixels, grandes ideias! ♡</p>
+
+        <div class="rodape-links">
+            <a href="#inicio">Início</a>
+            <a href="#produtos">Catálogo</a>
+            <a href="#encomenda">Personalizados</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Pixilly. Feito com carinho.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
