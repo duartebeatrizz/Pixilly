@@ -16,11 +16,14 @@ const photoCardBase = "Photo Card (mandar a foto desejada no pedido)";
 const produtos = [
     { nome: "Cartman South Park", imagens: ["Cartman South Park.jpg"], preco: 10 },
     { nome: "Charmander", imagens: ["Charmander.jpg"], preco: 10 },
+    { nome: "Coraline", imagens: ["Coraline.jpg"], preco: 10 },
+    { nome: "Deadpool e Rainbow Dash", imagens: ["Deadpool e Rainbow Dash.png"], preco: 15 },
+    { nome: "Duplinha Amigos Toy Story", imagens: ["Duplinha Amigos Toy Story.jpg"], preco: 20 },
     { nome: "Duplinha Spider Man", imagens: ["Duplinha Spider Man.jpg"], preco: 10 },
     { nome: "Gatinha Marrie", imagens: ["Gatinha Marrie.jpg"], preco: 12.90 },
     { nome: "Gatinho Bananinha", imagens: ["Gatinho Bananinha.jpg"], preco: 10 },
     { nome: "Gatinho com Florzinha", imagens: ["Gatinho com Florzinha.jpg"], preco: 10 },
-    { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 10 },
+    { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 12.90 },
     { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 10 },
     {
         nome: "Hello Kitty Praiana",
@@ -50,7 +53,7 @@ const produtos = [
             `${photoCardBase} 2.jpg`,
             `${photoCardBase} 3.jpg`
         ],
-        preco: 15,
+        preco: 16,
         observacao: "A foto escolhida será enviada junto com o pedido."
     },
     { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 10 },
@@ -654,14 +657,12 @@ function mostrarProdutos() {
             areaFoto.style.margin = "12px 0";
             areaFoto.style.textAlign = "center";
 
-            // CAMPO REAL DE ARQUIVO, MAS ESCONDIDO
             const campoFoto = document.createElement("input");
             campoFoto.type = "file";
             campoFoto.accept = "image/jpeg,image/png,image/webp";
             campoFoto.id = "foto-photo-card";
             campoFoto.style.display = "none";
 
-            // BOTÃO ROSA PERSONALIZADO
             const botaoSelecionarFoto = document.createElement("button");
             botaoSelecionarFoto.type = "button";
             botaoSelecionarFoto.textContent = "Selecionar foto";
@@ -687,7 +688,6 @@ function mostrarProdutos() {
                 campoFoto.click();
             });
 
-            // PRÉVIA DA FOTO
             const preview = document.createElement("img");
             preview.alt = "Prévia da foto escolhida";
             preview.style.display = "none";
