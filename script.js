@@ -10,19 +10,17 @@ const PIX_KEY = "48170260817";
 const CLOUDINARY_CLOUD_NAME = "lvyebczt";
 const CLOUDINARY_UPLOAD_PRESET = "pixilly_upload";
 
-// PRODUTOS
-
 const photoCardBase = "Photo Card (mandar a foto desejada no pedido)";
 
 const produtos = [
-    { nome: "Cartman South Park", imagens: ["Cartman South Park.jpg"], preco: 10.00 },
-    { nome: "Charmander", imagens: ["Charmander.jpg"], preco: 10.00 },
-    { nome: "Duplinha Spider Man", imagens: ["Duplinha Spider Man.jpg"], preco: 10.00 },
+    { nome: "Cartman South Park", imagens: ["Cartman South Park.jpg"], preco: 10 },
+    { nome: "Charmander", imagens: ["Charmander.jpg"], preco: 10 },
+    { nome: "Duplinha Spider Man", imagens: ["Duplinha Spider Man.jpg"], preco: 10 },
     { nome: "Gatinha Marrie", imagens: ["Gatinha Marrie.jpg"], preco: 12.90 },
-    { nome: "Gatinho Bananinha", imagens: ["Gatinho Bananinha.jpg"], preco: 10.00 },
-    { nome: "Gatinho com Florzinha", imagens: ["Gatinho com Florzinha.jpg"], preco: 10.00 },
-    { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 10.00 },
-    { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 10.00 },
+    { nome: "Gatinho Bananinha", imagens: ["Gatinho Bananinha.jpg"], preco: 10 },
+    { nome: "Gatinho com Florzinha", imagens: ["Gatinho com Florzinha.jpg"], preco: 10 },
+    { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 10 },
+    { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 10 },
 
     {
         nome: "Hello Kitty Praiana",
@@ -30,26 +28,24 @@ const produtos = [
         preco: 12.90
     },
 
-    { nome: "Hello Kitty Tradicional", imagens: ["Hello Kitty Tradicional.jpg"], preco: 10.00 },
+    { nome: "Hello Kitty Tradicional", imagens: ["Hello Kitty Tradicional.jpg"], preco: 10 },
     { nome: "Hello Kitty Bruxinha", imagens: ["Hello Kitty Bruxinha.jpg"], preco: 12.90 },
-    { nome: "Kenny South Park", imagens: ["Kenny South Park.jpg"], preco: 10.00 },
+    { nome: "Kenny South Park", imagens: ["Kenny South Park.jpg"], preco: 10 },
 
     {
         nome: "Kit Casal Hello Kitty e Homem-Aranha",
         imagens: ["Kit Casal Hello Kitty e Homem Aranha.jpg"],
-        preco: 20.00
+        preco: 20
     },
 
-    { nome: "Kuromi Tradicional", imagens: ["Kuromi Tradicional.jpg"], preco: 10.00 },
+    { nome: "Kuromi Tradicional", imagens: ["Kuromi Tradicional.jpg"], preco: 10 },
     { nome: "Kuromi Vampira", imagens: ["Kuromi Vampira.jpg"], preco: 12.90 },
-    { nome: "Kyle South Park", imagens: ["Kyle South Park.jpg"], preco: 10.00 },
-
+    { nome: "Kyle South Park", imagens: ["Kyle South Park.jpg"], preco: 10 },
     { nome: "Marca Páginas Gatinho", imagens: ["Marca Páginas Gatinho.jpg"], preco: 8.90 },
-    { nome: "Marca Páginas Ghost Face", imagens: ["Marca Páginas Ghost Face.jpg"], preco: 15.00 },
-    { nome: "Marca Páginas Hello Kitty", imagens: ["Marca Páginas Hello Kitty.jpg"], preco: 15.00 },
-    { nome: "Marca Páginas Noite Estrelada", imagens: ["Marca Páginas Noite Estrelada.jpg"], preco: 15.00 },
-
-    { nome: "Obras de Arte", imagens: ["Obras de Arte.jpg"], preco: 10.00 },
+    { nome: "Marca Páginas Ghost Face", imagens: ["Marca Páginas Ghost Face.jpg"], preco: 15 },
+    { nome: "Marca Páginas Hello Kitty", imagens: ["Marca Páginas Hello Kitty.jpg"], preco: 15 },
+    { nome: "Marca Páginas Noite Estrelada", imagens: ["Marca Páginas Noite Estrelada.jpg"], preco: 15 },
+    { nome: "Obras de Arte", imagens: ["Obras de Arte.jpg"], preco: 10 },
 
     {
         nome: "Photo Card",
@@ -58,13 +54,13 @@ const produtos = [
             `${photoCardBase} 2.jpg`,
             `${photoCardBase} 3.jpg`
         ],
-        preco: 14.00,
+        preco: 14,
         observacao: "A foto escolhida será enviada junto com o pedido."
     },
 
-    { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 10.00 },
+    { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 10 },
     { nome: "Quarteto South Park", imagens: ["Quarteto South Park.jpg"], preco: 12.90 },
-    { nome: "Snoop", imagens: ["Snoop.jpg"], preco: 10.00 },
+    { nome: "Snoop", imagens: ["Snoop.jpg"], preco: 10 },
     { nome: "Trio Monstros S.A", imagens: ["Trio Monstros S A.jpg"], preco: 12.90 }
 ];
 
@@ -77,40 +73,112 @@ function formatarPreco(valor) {
     });
 }
 
+// =================================
+// FOTOS E CLOUDINARY
+// =================================
+
+const TIPOS_PERMITIDOS = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+];
+
+const TAMANHO_MAXIMO = 5 * 1024 * 1024;
+const LIMITE_FOTOS_ENCOMENDA = 10;
+
+function validarFoto(arquivo) {
+    if (!TIPOS_PERMITIDOS.includes(arquivo.type)) {
+        throw new Error(
+            `A imagem "${arquivo.name}" precisa estar em JPG, PNG ou WEBP.`
+        );
+    }
+
+    if (arquivo.size > TAMANHO_MAXIMO) {
+        throw new Error(
+            `A imagem "${arquivo.name}" ultrapassa o limite de 5 MB.`
+        );
+    }
+}
+
+async function enviarFotoCloudinary(arquivo) {
+    validarFoto(arquivo);
+
+    const dados = new FormData();
+    dados.append("file", arquivo);
+    dados.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const resposta = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        {
+            method: "POST",
+            body: dados
+        }
+    );
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || !resultado.secure_url) {
+        console.error("Erro no Cloudinary:", resultado);
+        throw new Error(
+            "Não foi possível enviar uma das fotos. Confira sua conexão e tente novamente."
+        );
+    }
+
+    return resultado.secure_url;
+}
+
+// =================================
 // CONTADOR
+// =================================
 
 function atualizarContador() {
     const contador = document.getElementById("contador-carrinho");
 
     const quantidade = carrinho.reduce(
-        (total, item) => total + item.quantidade, 0
+        (total, item) => total + item.quantidade,
+        0
     );
 
     contador.textContent = quantidade;
 }
 
+// =================================
 // CARRINHO
+// =================================
 
 function adicionarAoCarrinho(nomeProduto, fotoEscolhida = null) {
-    const itemExistente = carrinho.find(item => item.nome === nomeProduto);
+    const produto = produtos.find(item => item.nome === nomeProduto);
+    if (!produto) return;
 
-    if (itemExistente) {
-        itemExistente.quantidade++;
+    let itemExistente = carrinho.find(item => item.nome === nomeProduto);
 
-        if (fotoEscolhida) {
-            itemExistente.foto = fotoEscolhida;
+    if (nomeProduto === "Photo Card") {
+        if (!fotoEscolhida) return;
+
+        if (itemExistente) {
+            itemExistente.fotos.push(fotoEscolhida);
+            itemExistente.quantidade++;
+        } else {
+            carrinho.push({
+                nome: produto.nome,
+                preco: produto.preco,
+                quantidade: 1,
+                observacao: produto.observacao || "",
+                fotos: [fotoEscolhida]
+            });
         }
     } else {
-        const produto = produtos.find(item => item.nome === nomeProduto);
-        if (!produto) return;
-
-        carrinho.push({
-            nome: produto.nome,
-            preco: produto.preco,
-            quantidade: 1,
-            observacao: produto.observacao || "",
-            foto: fotoEscolhida
-        });
+        if (itemExistente) {
+            itemExistente.quantidade++;
+        } else {
+            carrinho.push({
+                nome: produto.nome,
+                preco: produto.preco,
+                quantidade: 1,
+                observacao: produto.observacao || "",
+                fotos: []
+            });
+        }
     }
 
     atualizarCarrinho();
@@ -126,7 +194,16 @@ function alterarQuantidade(nomeProduto, alteracao) {
     const item = carrinho.find(produto => produto.nome === nomeProduto);
     if (!item) return;
 
+    if (nomeProduto === "Photo Card" && alteracao > 0) {
+        alert("Para adicionar outro Photo Card, escolha outra foto no catálogo. ♡");
+        return;
+    }
+
     item.quantidade += alteracao;
+
+    if (nomeProduto === "Photo Card" && alteracao < 0) {
+        item.fotos.pop();
+    }
 
     if (item.quantidade <= 0) {
         removerDoCarrinho(nomeProduto);
@@ -163,15 +240,17 @@ function atualizarCarrinho() {
         const elemento = document.createElement("div");
         elemento.className = "carrinho-item";
 
+        const fotoInfo = item.nome === "Photo Card"
+            ? `<small>♡ ${item.fotos.length} foto(s) selecionada(s)</small>`
+            : "";
+
         elemento.innerHTML = `
             <div class="carrinho-item-info">
                 <h3>${item.nome}</h3>
                 <p>${formatarPreco(item.preco * item.quantidade)}</p>
                 <small>${formatarPreco(item.preco)} cada</small>
                 ${item.observacao ? `<small>${item.observacao}</small>` : ""}
-                ${item.nome === "Photo Card"
-                    ? `<small>${item.foto ? "♡ Foto selecionada" : "⚠ Foto ainda não selecionada"}</small>`
-                    : ""}
+                ${fotoInfo}
             </div>
 
             <div class="carrinho-item-controles">
@@ -181,7 +260,8 @@ function atualizarCarrinho() {
                 <span class="quantidade-item">${item.quantidade}</span>
 
                 <button type="button" class="controle-quantidade"
-                    data-acao="aumentar">+</button>
+                    data-acao="aumentar"
+                    ${item.nome === "Photo Card" ? "disabled" : ""}>+</button>
 
                 <button type="button" class="remover-item"
                     data-acao="remover">🗑</button>
@@ -201,13 +281,16 @@ function atualizarCarrinho() {
     });
 
     const total = carrinho.reduce(
-        (soma, item) => soma + item.preco * item.quantidade, 0
+        (soma, item) => soma + item.preco * item.quantidade,
+        0
     );
 
     totalElemento.textContent = formatarPreco(total);
 }
 
+// =================================
 // ABRIR E FECHAR CARRINHO
+// =================================
 
 const carrinhoModal = document.getElementById("carrinho-modal");
 
@@ -223,12 +306,21 @@ function fecharCarrinho() {
     document.body.classList.remove("carrinho-aberto");
 }
 
-document.getElementById("abrir-carrinho").addEventListener("click", abrirCarrinho);
-document.getElementById("fechar-carrinho").addEventListener("click", fecharCarrinho);
-document.getElementById("fechar-carrinho-fundo").addEventListener("click", fecharCarrinho);
-document.getElementById("continuar-comprando").addEventListener("click", fecharCarrinho);
+document.getElementById("abrir-carrinho")
+    .addEventListener("click", abrirCarrinho);
 
+document.getElementById("fechar-carrinho")
+    .addEventListener("click", fecharCarrinho);
+
+document.getElementById("fechar-carrinho-fundo")
+    .addEventListener("click", fecharCarrinho);
+
+document.getElementById("continuar-comprando")
+    .addEventListener("click", fecharCarrinho);
+
+// =================================
 // COPIAR PIX
+// =================================
 
 document.getElementById("copiar-pix").addEventListener("click", async () => {
     try {
@@ -239,42 +331,23 @@ document.getElementById("copiar-pix").addEventListener("click", async () => {
     }
 });
 
-// ENVIO DE FOTO PARA O CLOUDINARY
+// =================================
+// WHATSAPP
+// =================================
 
-async function enviarFotoCloudinary(arquivo) {
-    const tiposPermitidos = ["image/jpeg", "image/png", "image/webp"];
+function abrirWhatsApp(mensagem, janela) {
+    const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
 
-    if (!tiposPermitidos.includes(arquivo.type)) {
-        throw new Error("Escolha uma imagem JPG, PNG ou WEBP.");
+    if (janela && !janela.closed) {
+        janela.location.href = link;
+    } else {
+        window.location.href = link;
     }
-
-    if (arquivo.size > 5 * 1024 * 1024) {
-        throw new Error("A imagem deve ter no máximo 5 MB.");
-    }
-
-    const dados = new FormData();
-    dados.append("file", arquivo);
-    dados.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-    const resposta = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-        {
-            method: "POST",
-            body: dados
-        }
-    );
-
-    const resultado = await resposta.json();
-
-    if (!resposta.ok || !resultado.secure_url) {
-        console.error("Erro no Cloudinary:", resultado);
-        throw new Error("Não foi possível enviar a foto. Tente novamente.");
-    }
-
-    return resultado.secure_url;
 }
 
-// ENVIAR PEDIDO PELO WHATSAPP
+// =================================
+// ENVIAR PEDIDO DO CARRINHO
+// =================================
 
 async function enviarPedido() {
     if (carrinho.length === 0) {
@@ -284,41 +357,42 @@ async function enviarPedido() {
 
     const photoCard = carrinho.find(item => item.nome === "Photo Card");
 
-    if (photoCard && !photoCard.foto) {
-        alert("Você precisa escolher a foto do Photo Card antes de finalizar!");
-        fecharCarrinho();
-
-        document.getElementById("grade-produtos")
-            .scrollIntoView({ behavior: "smooth" });
-
+    if (photoCard && photoCard.fotos.length !== photoCard.quantidade) {
+        alert("Confira as fotos dos seus Photo Cards antes de finalizar.");
         return;
     }
 
-    // Abre uma janela imediatamente para evitar bloqueio do navegador
     const janelaWhatsApp = window.open("about:blank", "_blank");
 
     const botaoFinalizar = document.getElementById("enviar-pedido");
     const textoOriginal = botaoFinalizar.textContent;
 
     botaoFinalizar.disabled = true;
-    botaoFinalizar.textContent = "Enviando foto... ♡";
+    botaoFinalizar.textContent = "Enviando fotos... ♡";
 
     try {
-        let linkFoto = "";
+        const linksPhotoCard = [];
 
-        if (photoCard && photoCard.foto) {
-            linkFoto = await enviarFotoCloudinary(photoCard.foto);
+        if (photoCard) {
+            for (const foto of photoCard.fotos) {
+                const link = await enviarFotoCloudinary(foto);
+                linksPhotoCard.push(link);
+            }
         }
 
         const total = carrinho.reduce(
-            (soma, item) => soma + item.preco * item.quantidade, 0
+            (soma, item) => soma + item.preco * item.quantidade,
+            0
         );
 
         const listaProdutos = carrinho.map(item => {
-            let texto = `• ${item.nome} x${item.quantidade} - ${formatarPreco(item.preco * item.quantidade)}`;
+            let texto =
+                `• ${item.nome} x${item.quantidade} - ${formatarPreco(item.preco * item.quantidade)}`;
 
-            if (item.nome === "Photo Card" && linkFoto) {
-                texto += `\n  Foto escolhida: ${linkFoto}`;
+            if (item.nome === "Photo Card") {
+                linksPhotoCard.forEach((link, indice) => {
+                    texto += `\n  Foto ${indice + 1}: ${link}`;
+                });
             }
 
             if (item.observacao) {
@@ -326,7 +400,7 @@ async function enviarPedido() {
             }
 
             return texto;
-        }).join("\n");
+        }).join("\n\n");
 
         const mensagem =
 `♡ Olá! Quero fazer um pedido na Pixilly!
@@ -343,18 +417,11 @@ Minha forma de pagamento será Pix.
 
 Gostaria de confirmar meu pedido. Obrigada! ♡`;
 
-        const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
-
-        if (janelaWhatsApp) {
-            janelaWhatsApp.location.href = link;
-        } else {
-            window.location.href = link;
-        }
+        abrirWhatsApp(mensagem, janelaWhatsApp);
 
     } catch (erro) {
         if (janelaWhatsApp) janelaWhatsApp.close();
-
-        alert(erro.message || "Ocorreu um erro ao enviar o pedido.");
+        alert(erro.message || "Ocorreu um erro ao enviar as fotos.");
     } finally {
         botaoFinalizar.disabled = false;
         botaoFinalizar.textContent = textoOriginal;
@@ -364,7 +431,9 @@ Gostaria de confirmar meu pedido. Obrigada! ♡`;
 document.getElementById("enviar-pedido")
     .addEventListener("click", enviarPedido);
 
+// =================================
 // VISUALIZADOR DE FOTOS
+// =================================
 
 const visualizador = document.createElement("div");
 visualizador.className = "visualizador";
@@ -405,7 +474,9 @@ function abrirVisualizador(produto, indice = 0) {
 function atualizarVisualizador() {
     if (!produtoVisualizado) return;
 
-    imagemAmpliada.src = `Catalogos/${produtoVisualizado.imagens[indiceImagemVisualizada]}`;
+    imagemAmpliada.src =
+        `Catalogos/${produtoVisualizado.imagens[indiceImagemVisualizada]}`;
+
     imagemAmpliada.alt = produtoVisualizado.nome;
     nomeAmpliado.textContent = produtoVisualizado.nome;
 
@@ -425,6 +496,7 @@ function mudarImagemVisualizada(direcao) {
     if (!produtoVisualizado) return;
 
     const total = produtoVisualizado.imagens.length;
+
     indiceImagemVisualizada =
         (indiceImagemVisualizada + direcao + total) % total;
 
@@ -452,7 +524,9 @@ document.addEventListener("keydown", evento => {
     if (evento.key === "ArrowLeft") mudarImagemVisualizada(-1);
 });
 
+// =================================
 // GALERIA DOS PRODUTOS
+// =================================
 
 function criarGaleria(produto) {
     const galeria = document.createElement("div");
@@ -520,7 +594,8 @@ function criarGaleria(produto) {
         const pontos = [];
 
         function mostrarImagem(indice) {
-            imagemAtual = (indice + produto.imagens.length) % produto.imagens.length;
+            imagemAtual =
+                (indice + produto.imagens.length) % produto.imagens.length;
 
             imagem.src = `Catalogos/${produto.imagens[imagemAtual]}`;
             imagem.alt = `${produto.nome}, foto ${imagemAtual + 1}`;
@@ -555,7 +630,9 @@ function criarGaleria(produto) {
     return galeria;
 }
 
+// =================================
 // MOSTRAR PRODUTOS
+// =================================
 
 function mostrarProdutos() {
     const grade = document.getElementById("grade-produtos");
@@ -577,9 +654,8 @@ function mostrarProdutos() {
         preco.classList.add("preco");
         preco.textContent = formatarPreco(produto.preco);
 
-        // CAMPO DE FOTO EXCLUSIVO DO PHOTO CARD
-        let campoFoto = null;
-        let arquivoPhotoCard = null;
+        informacoes.appendChild(nome);
+        informacoes.appendChild(preco);
 
         if (produto.nome === "Photo Card") {
             const areaFoto = document.createElement("div");
@@ -587,14 +663,16 @@ function mostrarProdutos() {
             areaFoto.style.textAlign = "center";
 
             const textoFoto = document.createElement("p");
-            textoFoto.textContent = "Escolha a foto que deseja colocar no seu Photo Card ♡";
+            textoFoto.textContent =
+                "Escolha a foto que deseja colocar no seu Photo Card ♡";
             textoFoto.style.fontSize = "13px";
             textoFoto.style.marginBottom = "8px";
 
-            campoFoto = document.createElement("input");
+            const campoFoto = document.createElement("input");
             campoFoto.type = "file";
             campoFoto.accept = "image/jpeg,image/png,image/webp";
             campoFoto.id = "foto-photo-card";
+            campoFoto.style.display = "block";
             campoFoto.style.width = "100%";
             campoFoto.style.fontSize = "12px";
 
@@ -614,6 +692,8 @@ function mostrarProdutos() {
             aviso.style.fontSize = "11px";
             aviso.style.marginTop = "5px";
 
+            let arquivoPhotoCard = null;
+
             campoFoto.addEventListener("change", () => {
                 const arquivo = campoFoto.files[0];
 
@@ -622,20 +702,10 @@ function mostrarProdutos() {
 
                 if (!arquivo) return;
 
-                const tiposPermitidos = [
-                    "image/jpeg",
-                    "image/png",
-                    "image/webp"
-                ];
-
-                if (!tiposPermitidos.includes(arquivo.type)) {
-                    alert("Escolha uma imagem JPG, PNG ou WEBP.");
-                    campoFoto.value = "";
-                    return;
-                }
-
-                if (arquivo.size > 5 * 1024 * 1024) {
-                    alert("A imagem deve ter no máximo 5 MB.");
+                try {
+                    validarFoto(arquivo);
+                } catch (erro) {
+                    alert(erro.message);
                     campoFoto.value = "";
                     return;
                 }
@@ -654,8 +724,6 @@ function mostrarProdutos() {
             areaFoto.appendChild(preview);
             areaFoto.appendChild(aviso);
 
-            informacoes.appendChild(nome);
-            informacoes.appendChild(preco);
             informacoes.appendChild(areaFoto);
 
             const botao = document.createElement("button");
@@ -665,15 +733,20 @@ function mostrarProdutos() {
 
             botao.addEventListener("click", () => {
                 if (!arquivoPhotoCard) {
-                    alert("Escolha a foto desejada antes de adicionar o Photo Card ao carrinho! ♡");
+                    alert("Escolha a foto desejada antes de adicionar o Photo Card! ♡");
                     campoFoto.click();
                     return;
                 }
 
                 adicionarAoCarrinho(produto.nome, arquivoPhotoCard);
+
+                arquivoPhotoCard = null;
+                campoFoto.value = "";
+                preview.style.display = "none";
             });
 
             informacoes.appendChild(botao);
+
         } else {
             const botao = document.createElement("button");
             botao.classList.add("botao-produto");
@@ -684,19 +757,18 @@ function mostrarProdutos() {
                 adicionarAoCarrinho(produto.nome);
             });
 
-            informacoes.appendChild(nome);
-            informacoes.appendChild(preco);
             informacoes.appendChild(botao);
         }
 
         card.appendChild(galeria);
         card.appendChild(informacoes);
-
         grade.appendChild(card);
     });
 }
 
-// PRÉ-VISUALIZAÇÃO DAS FOTOS DA ENCOMENDA PERSONALIZADA
+// =================================
+// PRÉVIA DAS FOTOS PERSONALIZADAS
+// =================================
 
 const campoFotos = document.getElementById("fotos-encomenda");
 const previewFotos = document.getElementById("preview-fotos");
@@ -704,9 +776,23 @@ const previewFotos = document.getElementById("preview-fotos");
 campoFotos.addEventListener("change", () => {
     previewFotos.innerHTML = "";
 
-    Array.from(campoFotos.files).forEach(arquivo => {
-        if (!arquivo.type.startsWith("image/")) return;
+    const arquivos = Array.from(campoFotos.files);
 
+    if (arquivos.length > LIMITE_FOTOS_ENCOMENDA) {
+        alert(`Você pode selecionar até ${LIMITE_FOTOS_ENCOMENDA} fotos.`);
+        campoFotos.value = "";
+        return;
+    }
+
+    try {
+        arquivos.forEach(validarFoto);
+    } catch (erro) {
+        alert(erro.message);
+        campoFotos.value = "";
+        return;
+    }
+
+    arquivos.forEach(arquivo => {
         const item = document.createElement("div");
         item.classList.add("preview-item");
 
@@ -726,11 +812,13 @@ campoFotos.addEventListener("change", () => {
     });
 });
 
-// ENVIAR ENCOMENDA PERSONALIZADA
+// =================================
+// ENCOMENDA PERSONALIZADA
+// =================================
 
 const formulario = document.getElementById("form-encomenda");
 
-formulario.addEventListener("submit", evento => {
+formulario.addEventListener("submit", async evento => {
     evento.preventDefault();
 
     const nome = document.getElementById("nome-cliente").value.trim();
@@ -743,11 +831,42 @@ formulario.addEventListener("submit", evento => {
         return;
     }
 
-    const nomesFotos = fotos.length
-        ? fotos.map(foto => `- ${foto.name}`).join("\n")
-        : "Nenhuma foto selecionada.";
+    if (fotos.length > LIMITE_FOTOS_ENCOMENDA) {
+        alert(`Você pode enviar até ${LIMITE_FOTOS_ENCOMENDA} fotos.`);
+        return;
+    }
 
-    const mensagem =
+    try {
+        fotos.forEach(validarFoto);
+    } catch (erro) {
+        alert(erro.message);
+        return;
+    }
+
+    const botao = formulario.querySelector('button[type="submit"]');
+    const textoOriginal = botao.textContent;
+
+    // Abre a janela antes do envio para evitar bloqueio de pop-up.
+    const janelaWhatsApp = window.open("about:blank", "_blank");
+
+    botao.disabled = true;
+    botao.textContent = "Enviando suas fotos... ♡";
+
+    try {
+        const linksFotos = [];
+
+        for (const foto of fotos) {
+            const link = await enviarFotoCloudinary(foto);
+            linksFotos.push(link);
+        }
+
+        const textoFotos = linksFotos.length
+            ? linksFotos.map((link, indice) =>
+                `Foto ${indice + 1}: ${link}`
+            ).join("\n")
+            : "Nenhuma foto selecionada.";
+
+        const mensagem =
 `♡ Oi! Quero fazer uma encomenda personalizada na Pixilly!
 
 Nome: ${nome}
@@ -755,22 +874,31 @@ Nome: ${nome}
 Tamanho escolhido: ${tamanho.value}
 
 Fotos de referência:
-${nomesFotos}
+${textoFotos}
 
 Observações:
 ${observacoes || "Nenhuma observação."}
 
-Vou enviar as fotos selecionadas aqui na conversa. Obrigada! ♡`;
+Obrigada! ♡`;
 
-    const link =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+        abrirWhatsApp(mensagem, janelaWhatsApp);
 
-    window.open(link, "_blank");
+    } catch (erro) {
+        if (janelaWhatsApp) janelaWhatsApp.close();
+        alert(erro.message || "Não foi possível enviar suas fotos.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = textoOriginal;
+    }
 });
 
+// =================================
 // INICIALIZAR
+// =================================
 
 mostrarProdutos();
 atualizarCarrinho();
 
-console.log(`Bem-vindo à Pixilly! ♡ ${produtos.length} produtos carregados.`);
+console.log(
+    `Bem-vindo à Pixilly! ♡ ${produtos.length} produtos carregados.`
+);
