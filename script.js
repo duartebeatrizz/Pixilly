@@ -10,6 +10,7 @@ const PIX_KEY = "48170260817";
 const CLOUDINARY_CLOUD_NAME = "lvyebczt";
 const CLOUDINARY_UPLOAD_PRESET = "pixilly_upload";
 
+// PRODUTOS
 const photoCardBase = "Photo Card (mandar a foto desejada no pedido)";
 
 const produtos = [
@@ -21,23 +22,19 @@ const produtos = [
     { nome: "Gatinho com Florzinha", imagens: ["Gatinho com Florzinha.jpg"], preco: 10 },
     { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 10 },
     { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 10 },
-
     {
         nome: "Hello Kitty Praiana",
         imagens: ["Hello Kitty Praiana.jpg", "Hello Kitty Praiana 2.jpg"],
         preco: 12.90
     },
-
     { nome: "Hello Kitty Tradicional", imagens: ["Hello Kitty Tradicional.jpg"], preco: 10 },
     { nome: "Hello Kitty Bruxinha", imagens: ["Hello Kitty Bruxinha.jpg"], preco: 12.90 },
     { nome: "Kenny South Park", imagens: ["Kenny South Park.jpg"], preco: 10 },
-
     {
         nome: "Kit Casal Hello Kitty e Homem-Aranha",
         imagens: ["Kit Casal Hello Kitty e Homem Aranha.jpg"],
         preco: 20
     },
-
     { nome: "Kuromi Tradicional", imagens: ["Kuromi Tradicional.jpg"], preco: 10 },
     { nome: "Kuromi Vampira", imagens: ["Kuromi Vampira.jpg"], preco: 12.90 },
     { nome: "Kyle South Park", imagens: ["Kyle South Park.jpg"], preco: 10 },
@@ -46,7 +43,6 @@ const produtos = [
     { nome: "Marca Páginas Hello Kitty", imagens: ["Marca Páginas Hello Kitty.jpg"], preco: 15 },
     { nome: "Marca Páginas Noite Estrelada", imagens: ["Marca Páginas Noite Estrelada.jpg"], preco: 15 },
     { nome: "Obras de Arte", imagens: ["Obras de Arte.jpg"], preco: 10 },
-
     {
         nome: "Photo Card",
         imagens: [
@@ -57,7 +53,6 @@ const produtos = [
         preco: 14,
         observacao: "A foto escolhida será enviada junto com o pedido."
     },
-
     { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 10 },
     { nome: "Quarteto South Park", imagens: ["Quarteto South Park.jpg"], preco: 12.90 },
     { nome: "Snoop", imagens: ["Snoop.jpg"], preco: 10 },
@@ -74,29 +69,20 @@ function formatarPreco(valor) {
 }
 
 // =================================
-// FOTOS E CLOUDINARY
+// CLOUDINARY
 // =================================
 
-const TIPOS_PERMITIDOS = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-];
-
+const TIPOS_PERMITIDOS = ["image/jpeg", "image/png", "image/webp"];
 const TAMANHO_MAXIMO = 5 * 1024 * 1024;
 const LIMITE_FOTOS_ENCOMENDA = 10;
 
 function validarFoto(arquivo) {
     if (!TIPOS_PERMITIDOS.includes(arquivo.type)) {
-        throw new Error(
-            `A imagem "${arquivo.name}" precisa estar em JPG, PNG ou WEBP.`
-        );
+        throw new Error(`A imagem "${arquivo.name}" precisa estar em JPG, PNG ou WEBP.`);
     }
 
     if (arquivo.size > TAMANHO_MAXIMO) {
-        throw new Error(
-            `A imagem "${arquivo.name}" ultrapassa o limite de 5 MB.`
-        );
+        throw new Error(`A imagem "${arquivo.name}" ultrapassa o limite de 5 MB.`);
     }
 }
 
@@ -119,16 +105,14 @@ async function enviarFotoCloudinary(arquivo) {
 
     if (!resposta.ok || !resultado.secure_url) {
         console.error("Erro no Cloudinary:", resultado);
-        throw new Error(
-            "Não foi possível enviar uma das fotos. Confira sua conexão e tente novamente."
-        );
+        throw new Error("Não foi possível enviar uma das fotos. Tente novamente.");
     }
 
     return resultado.secure_url;
 }
 
 // =================================
-// CONTADOR
+// CONTADOR DO CARRINHO
 // =================================
 
 function atualizarContador() {
@@ -143,7 +127,7 @@ function atualizarContador() {
 }
 
 // =================================
-// CARRINHO
+// ADICIONAR AO CARRINHO
 // =================================
 
 function adicionarAoCarrinho(nomeProduto, fotoEscolhida = null) {
@@ -185,6 +169,10 @@ function adicionarAoCarrinho(nomeProduto, fotoEscolhida = null) {
     abrirCarrinho();
 }
 
+// =================================
+// REMOVER E ALTERAR QUANTIDADE
+// =================================
+
 function removerDoCarrinho(nomeProduto) {
     carrinho = carrinho.filter(item => item.nome !== nomeProduto);
     atualizarCarrinho();
@@ -212,6 +200,10 @@ function alterarQuantidade(nomeProduto, alteracao) {
 
     atualizarCarrinho();
 }
+
+// =================================
+// ATUALIZAR CARRINHO
+// =================================
 
 function atualizarCarrinho() {
     const lista = document.getElementById("carrinho-itens");
@@ -662,20 +654,40 @@ function mostrarProdutos() {
             areaFoto.style.margin = "12px 0";
             areaFoto.style.textAlign = "center";
 
-            const textoFoto = document.createElement("p");
-            textoFoto.textContent =
-                "Escolha a foto que deseja colocar no seu Photo Card ♡";
-            textoFoto.style.fontSize = "13px";
-            textoFoto.style.marginBottom = "8px";
-
+            // CAMPO REAL DE ARQUIVO, MAS ESCONDIDO
             const campoFoto = document.createElement("input");
             campoFoto.type = "file";
             campoFoto.accept = "image/jpeg,image/png,image/webp";
             campoFoto.id = "foto-photo-card";
-            campoFoto.style.display = "block";
-            campoFoto.style.width = "100%";
-            campoFoto.style.fontSize = "12px";
+            campoFoto.style.display = "none";
 
+            // BOTÃO ROSA PERSONALIZADO
+            const botaoSelecionarFoto = document.createElement("button");
+            botaoSelecionarFoto.type = "button";
+            botaoSelecionarFoto.textContent = "Selecionar foto";
+            botaoSelecionarFoto.style.background = "#f4a6c8";
+            botaoSelecionarFoto.style.color = "#ffffff";
+            botaoSelecionarFoto.style.border = "none";
+            botaoSelecionarFoto.style.borderRadius = "20px";
+            botaoSelecionarFoto.style.padding = "10px 22px";
+            botaoSelecionarFoto.style.fontSize = "14px";
+            botaoSelecionarFoto.style.fontWeight = "600";
+            botaoSelecionarFoto.style.cursor = "pointer";
+            botaoSelecionarFoto.style.transition = "0.2s";
+
+            botaoSelecionarFoto.addEventListener("mouseenter", () => {
+                botaoSelecionarFoto.style.background = "#e98bb7";
+            });
+
+            botaoSelecionarFoto.addEventListener("mouseleave", () => {
+                botaoSelecionarFoto.style.background = "#f4a6c8";
+            });
+
+            botaoSelecionarFoto.addEventListener("click", () => {
+                campoFoto.click();
+            });
+
+            // PRÉVIA DA FOTO
             const preview = document.createElement("img");
             preview.alt = "Prévia da foto escolhida";
             preview.style.display = "none";
@@ -685,12 +697,6 @@ function mostrarProdutos() {
             preview.style.objectFit = "contain";
             preview.style.margin = "10px auto";
             preview.style.borderRadius = "10px";
-
-            const aviso = document.createElement("small");
-            aviso.textContent = "JPG, PNG ou WEBP • Até 5 MB";
-            aviso.style.display = "block";
-            aviso.style.fontSize = "11px";
-            aviso.style.marginTop = "5px";
 
             let arquivoPhotoCard = null;
 
@@ -719,10 +725,9 @@ function mostrarProdutos() {
                 preview.onload = () => URL.revokeObjectURL(enderecoTemporario);
             });
 
-            areaFoto.appendChild(textoFoto);
+            areaFoto.appendChild(botaoSelecionarFoto);
             areaFoto.appendChild(campoFoto);
             areaFoto.appendChild(preview);
-            areaFoto.appendChild(aviso);
 
             informacoes.appendChild(areaFoto);
 
@@ -733,7 +738,7 @@ function mostrarProdutos() {
 
             botao.addEventListener("click", () => {
                 if (!arquivoPhotoCard) {
-                    alert("Escolha a foto desejada antes de adicionar o Photo Card! ♡");
+                    alert("Selecione a foto desejada antes de adicionar o Photo Card! ♡");
                     campoFoto.click();
                     return;
                 }
@@ -846,7 +851,6 @@ formulario.addEventListener("submit", async evento => {
     const botao = formulario.querySelector('button[type="submit"]');
     const textoOriginal = botao.textContent;
 
-    // Abre a janela antes do envio para evitar bloqueio de pop-up.
     const janelaWhatsApp = window.open("about:blank", "_blank");
 
     botao.disabled = true;
@@ -899,6 +903,4 @@ Obrigada! ♡`;
 mostrarProdutos();
 atualizarCarrinho();
 
-console.log(
-    `Bem-vindo à Pixilly! ♡ ${produtos.length} produtos carregados.`
-);
+console.log(`Bem-vindo à Pixilly! ♡ ${produtos.length} produtos carregados.`);
