@@ -6,6 +6,10 @@
 const WHATSAPP_NUMBER = "5515991458174";
 const PIX_KEY = "48170260817";
 
+// CLOUDINARY
+const CLOUDINARY_CLOUD_NAME = "lvyebczt";
+const CLOUDINARY_UPLOAD_PRESET = "pixilly_upload";
+
 // PRODUTOS
 
 const photoCardBase = "Photo Card (mandar a foto desejada no pedido)";
@@ -55,7 +59,7 @@ const produtos = [
             `${photoCardBase} 3.jpg`
         ],
         preco: 14.00,
-        observacao: "Enviar a foto desejada pelo WhatsApp junto com o pedido."
+        observacao: "A foto escolhida será enviada junto com o pedido."
     },
 
     { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 10.00 },
@@ -87,11 +91,15 @@ function atualizarContador() {
 
 // CARRINHO
 
-function adicionarAoCarrinho(nomeProduto) {
+function adicionarAoCarrinho(nomeProduto, fotoEscolhida = null) {
     const itemExistente = carrinho.find(item => item.nome === nomeProduto);
 
     if (itemExistente) {
         itemExistente.quantidade++;
+
+        if (fotoEscolhida) {
+            itemExistente.foto = fotoEscolhida;
+        }
     } else {
         const produto = produtos.find(item => item.nome === nomeProduto);
         if (!produto) return;
@@ -100,7 +108,8 @@ function adicionarAoCarrinho(nomeProduto) {
             nome: produto.nome,
             preco: produto.preco,
             quantidade: 1,
-            observacao: produto.observacao || ""
+            observacao: produto.observacao || "",
+            foto: fotoEscolhida
         });
     }
 
@@ -160,6 +169,9 @@ function atualizarCarrinho() {
                 <p>${formatarPreco(item.preco * item.quantidade)}</p>
                 <small>${formatarPreco(item.preco)} cada</small>
                 ${item.observacao ? `<small>${item.observacao}</small>` : ""}
+                ${item.nome === "Photo Card"
+                    ? `<small>${item.foto ? "♡ Foto selecionada" : "⚠ Foto ainda não selecionada"}</small>`
+                    : ""}
             </div>
 
             <div class="carrinho-item-controles">
@@ -227,29 +239,96 @@ document.getElementById("copiar-pix").addEventListener("click", async () => {
     }
 });
 
+// ENVIO DE FOTO PARA O CLOUDINARY
+
+async function enviarFotoCloudinary(arquivo) {
+    const tiposPermitidos = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!tiposPermitidos.includes(arquivo.type)) {
+        throw new Error("Escolha uma imagem JPG, PNG ou WEBP.");
+    }
+
+    if (arquivo.size > 5 * 1024 * 1024) {
+        throw new Error("A imagem deve ter no máximo 5 MB.");
+    }
+
+    const dados = new FormData();
+    dados.append("file", arquivo);
+    dados.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const resposta = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        {
+            method: "POST",
+            body: dados
+        }
+    );
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || !resultado.secure_url) {
+        console.error("Erro no Cloudinary:", resultado);
+        throw new Error("Não foi possível enviar a foto. Tente novamente.");
+    }
+
+    return resultado.secure_url;
+}
+
 // ENVIAR PEDIDO PELO WHATSAPP
 
-function enviarPedido() {
+async function enviarPedido() {
     if (carrinho.length === 0) {
         alert("Seu carrinho está vazio!");
         return;
     }
 
-    const total = carrinho.reduce(
-        (soma, item) => soma + item.preco * item.quantidade, 0
-    );
+    const photoCard = carrinho.find(item => item.nome === "Photo Card");
 
-    const listaProdutos = carrinho.map(item => {
-        let texto = `• ${item.nome} x${item.quantidade} - ${formatarPreco(item.preco * item.quantidade)}`;
+    if (photoCard && !photoCard.foto) {
+        alert("Você precisa escolher a foto do Photo Card antes de finalizar!");
+        fecharCarrinho();
 
-        if (item.observacao) {
-            texto += `\n  OBS: ${item.observacao}`;
+        document.getElementById("grade-produtos")
+            .scrollIntoView({ behavior: "smooth" });
+
+        return;
+    }
+
+    // Abre uma janela imediatamente para evitar bloqueio do navegador
+    const janelaWhatsApp = window.open("about:blank", "_blank");
+
+    const botaoFinalizar = document.getElementById("enviar-pedido");
+    const textoOriginal = botaoFinalizar.textContent;
+
+    botaoFinalizar.disabled = true;
+    botaoFinalizar.textContent = "Enviando foto... ♡";
+
+    try {
+        let linkFoto = "";
+
+        if (photoCard && photoCard.foto) {
+            linkFoto = await enviarFotoCloudinary(photoCard.foto);
         }
 
-        return texto;
-    }).join("\n");
+        const total = carrinho.reduce(
+            (soma, item) => soma + item.preco * item.quantidade, 0
+        );
 
-    const mensagem =
+        const listaProdutos = carrinho.map(item => {
+            let texto = `• ${item.nome} x${item.quantidade} - ${formatarPreco(item.preco * item.quantidade)}`;
+
+            if (item.nome === "Photo Card" && linkFoto) {
+                texto += `\n  Foto escolhida: ${linkFoto}`;
+            }
+
+            if (item.observacao) {
+                texto += `\n  OBS: ${item.observacao}`;
+            }
+
+            return texto;
+        }).join("\n");
+
+        const mensagem =
 `♡ Olá! Quero fazer um pedido na Pixilly!
 
 MEU PEDIDO:
@@ -264,11 +343,26 @@ Minha forma de pagamento será Pix.
 
 Gostaria de confirmar meu pedido. Obrigada! ♡`;
 
-    const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
-    window.open(link, "_blank");
+        const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+
+        if (janelaWhatsApp) {
+            janelaWhatsApp.location.href = link;
+        } else {
+            window.location.href = link;
+        }
+
+    } catch (erro) {
+        if (janelaWhatsApp) janelaWhatsApp.close();
+
+        alert(erro.message || "Ocorreu um erro ao enviar o pedido.");
+    } finally {
+        botaoFinalizar.disabled = false;
+        botaoFinalizar.textContent = textoOriginal;
+    }
 }
 
-document.getElementById("enviar-pedido").addEventListener("click", enviarPedido);
+document.getElementById("enviar-pedido")
+    .addEventListener("click", enviarPedido);
 
 // VISUALIZADOR DE FOTOS
 
@@ -483,18 +577,117 @@ function mostrarProdutos() {
         preco.classList.add("preco");
         preco.textContent = formatarPreco(produto.preco);
 
-        const botao = document.createElement("button");
-        botao.classList.add("botao-produto");
-        botao.type = "button";
-        botao.textContent = "Adicionar ao carrinho ♡";
+        // CAMPO DE FOTO EXCLUSIVO DO PHOTO CARD
+        let campoFoto = null;
+        let arquivoPhotoCard = null;
 
-        botao.addEventListener("click", () => {
-            adicionarAoCarrinho(produto.nome);
-        });
+        if (produto.nome === "Photo Card") {
+            const areaFoto = document.createElement("div");
+            areaFoto.style.margin = "12px 0";
+            areaFoto.style.textAlign = "center";
 
-        informacoes.appendChild(nome);
-        informacoes.appendChild(preco);
-        informacoes.appendChild(botao);
+            const textoFoto = document.createElement("p");
+            textoFoto.textContent = "Escolha a foto que deseja colocar no seu Photo Card ♡";
+            textoFoto.style.fontSize = "13px";
+            textoFoto.style.marginBottom = "8px";
+
+            campoFoto = document.createElement("input");
+            campoFoto.type = "file";
+            campoFoto.accept = "image/jpeg,image/png,image/webp";
+            campoFoto.id = "foto-photo-card";
+            campoFoto.style.width = "100%";
+            campoFoto.style.fontSize = "12px";
+
+            const preview = document.createElement("img");
+            preview.alt = "Prévia da foto escolhida";
+            preview.style.display = "none";
+            preview.style.width = "100%";
+            preview.style.maxWidth = "150px";
+            preview.style.maxHeight = "150px";
+            preview.style.objectFit = "contain";
+            preview.style.margin = "10px auto";
+            preview.style.borderRadius = "10px";
+
+            const aviso = document.createElement("small");
+            aviso.textContent = "JPG, PNG ou WEBP • Até 5 MB";
+            aviso.style.display = "block";
+            aviso.style.fontSize = "11px";
+            aviso.style.marginTop = "5px";
+
+            campoFoto.addEventListener("change", () => {
+                const arquivo = campoFoto.files[0];
+
+                arquivoPhotoCard = null;
+                preview.style.display = "none";
+
+                if (!arquivo) return;
+
+                const tiposPermitidos = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!tiposPermitidos.includes(arquivo.type)) {
+                    alert("Escolha uma imagem JPG, PNG ou WEBP.");
+                    campoFoto.value = "";
+                    return;
+                }
+
+                if (arquivo.size > 5 * 1024 * 1024) {
+                    alert("A imagem deve ter no máximo 5 MB.");
+                    campoFoto.value = "";
+                    return;
+                }
+
+                arquivoPhotoCard = arquivo;
+
+                const enderecoTemporario = URL.createObjectURL(arquivo);
+                preview.src = enderecoTemporario;
+                preview.style.display = "block";
+
+                preview.onload = () => URL.revokeObjectURL(enderecoTemporario);
+            });
+
+            areaFoto.appendChild(textoFoto);
+            areaFoto.appendChild(campoFoto);
+            areaFoto.appendChild(preview);
+            areaFoto.appendChild(aviso);
+
+            informacoes.appendChild(nome);
+            informacoes.appendChild(preco);
+            informacoes.appendChild(areaFoto);
+
+            const botao = document.createElement("button");
+            botao.classList.add("botao-produto");
+            botao.type = "button";
+            botao.textContent = "Adicionar ao carrinho ♡";
+
+            botao.addEventListener("click", () => {
+                if (!arquivoPhotoCard) {
+                    alert("Escolha a foto desejada antes de adicionar o Photo Card ao carrinho! ♡");
+                    campoFoto.click();
+                    return;
+                }
+
+                adicionarAoCarrinho(produto.nome, arquivoPhotoCard);
+            });
+
+            informacoes.appendChild(botao);
+        } else {
+            const botao = document.createElement("button");
+            botao.classList.add("botao-produto");
+            botao.type = "button";
+            botao.textContent = "Adicionar ao carrinho ♡";
+
+            botao.addEventListener("click", () => {
+                adicionarAoCarrinho(produto.nome);
+            });
+
+            informacoes.appendChild(nome);
+            informacoes.appendChild(preco);
+            informacoes.appendChild(botao);
+        }
 
         card.appendChild(galeria);
         card.appendChild(informacoes);
@@ -503,7 +696,7 @@ function mostrarProdutos() {
     });
 }
 
-// PRÉ-VISUALIZAÇÃO DAS FOTOS DA ENCOMENDA
+// PRÉ-VISUALIZAÇÃO DAS FOTOS DA ENCOMENDA PERSONALIZADA
 
 const campoFotos = document.getElementById("fotos-encomenda");
 const previewFotos = document.getElementById("preview-fotos");
