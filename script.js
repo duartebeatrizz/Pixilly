@@ -1,4 +1,3 @@
-
 /* =================================
    PIXILLY - CATÁLOGO E CARRINHO
 ================================= */
@@ -14,38 +13,38 @@ const CLOUDINARY_UPLOAD_PRESET = "pixilly_upload";
 const photoCardBase = "Photo Card (mandar a foto desejada no pedido)";
 
 const produtos = [
-    { nome: "Cartman South Park", imagens: ["Cartman South Park.jpg"], preco: 10 },
-    { nome: "Charmander", imagens: ["Charmander.jpg"], preco: 10 },
-    { nome: "Coraline", imagens: ["Coraline.jpg"], preco: 10 },
+    { nome: "Cartman South Park", imagens: ["Cartman South Park.jpg"], preco: 12.9 },
+    { nome: "Charmander", imagens: ["Charmander.jpg"], preco: 12.9 },
+    { nome: "Coraline", imagens: ["Coraline.jpg"], preco: 12.9 },
     { nome: "Deadpool e Rainbow Dash", imagens: ["Deadpool e Rainbow Dash.png"], preco: 15 },
     { nome: "Duplinha Amigos Toy Story", imagens: ["Duplinha Amigos Toy Story.jpg"], preco: 20 },
-    { nome: "Duplinha Spider Man", imagens: ["Duplinha Spider Man.jpg"], preco: 10 },
-    { nome: "Gatinha Marrie", imagens: ["Gatinha Marrie.jpg"], preco: 12.90 },
-    { nome: "Gatinho Bananinha", imagens: ["Gatinho Bananinha.jpg"], preco: 10 },
-    { nome: "Gatinho com Florzinha", imagens: ["Gatinho com Florzinha.jpg"], preco: 10 },
-    { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 12.90 },
-    { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 10 },
+    { nome: "Duplinha Spider Man", imagens: ["Duplinha Spider Man.jpg"], preco: 12.9 },
+    { nome: "Gatinha Marrie", imagens: ["Gatinha Marrie.jpg"], preco: 15 },
+    { nome: "Gatinho Bananinha", imagens: ["Gatinho Bananinha.jpg"], preco: 12.9 },
+    { nome: "Gatinho com Florzinha", imagens: ["Gatinho com Florzinha.jpg"], preco: 12.9 },
+    { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 15 },
+    { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 12.9 },
     {
         nome: "Hello Kitty Praiana",
         imagens: ["Hello Kitty Praiana.jpg", "Hello Kitty Praiana 2.jpg"],
-        preco: 12.90
+        preco: 15
     },
-    { nome: "Hello Kitty Tradicional", imagens: ["Hello Kitty Tradicional.jpg"], preco: 10 },
-    { nome: "Hello Kitty Bruxinha", imagens: ["Hello Kitty Bruxinha.jpg"], preco: 12.90 },
-    { nome: "Kenny South Park", imagens: ["Kenny South Park.jpg"], preco: 10 },
+    { nome: "Hello Kitty Tradicional", imagens: ["Hello Kitty Tradicional.jpg"], preco: 12.9 },
+    { nome: "Hello Kitty Bruxinha", imagens: ["Hello Kitty Bruxinha.jpg"], preco: 15 },
+    { nome: "Kenny South Park", imagens: ["Kenny South Park.jpg"], preco: 12.9 },
     {
         nome: "Kit Casal Hello Kitty e Homem-Aranha",
         imagens: ["Kit Casal Hello Kitty e Homem Aranha.jpg"],
         preco: 20
     },
-    { nome: "Kuromi Tradicional", imagens: ["Kuromi Tradicional.jpg"], preco: 10 },
-    { nome: "Kuromi Vampira", imagens: ["Kuromi Vampira.jpg"], preco: 12.90 },
-    { nome: "Kyle South Park", imagens: ["Kyle South Park.jpg"], preco: 10 },
-    { nome: "Marca Páginas Gatinho", imagens: ["Marca Páginas Gatinho.jpg"], preco: 8.90 },
-    { nome: "Marca Páginas Ghost Face", imagens: ["Marca Páginas Ghost Face.jpg"], preco: 15 },
-    { nome: "Marca Páginas Hello Kitty", imagens: ["Marca Páginas Hello Kitty.jpg"], preco: 15 },
-    { nome: "Marca Páginas Noite Estrelada", imagens: ["Marca Páginas Noite Estrelada.jpg"], preco: 15 },
-    { nome: "Obras de Arte", imagens: ["Obras de Arte.jpg"], preco: 10 },
+    { nome: "Kuromi Tradicional", imagens: ["Kuromi Tradicional.jpg"], preco: 12.9 },
+    { nome: "Kuromi Vampira", imagens: ["Kuromi Vampira.jpg"], preco: 15 },
+    { nome: "Kyle South Park", imagens: ["Kyle South Park.jpg"], preco: 12.9 },
+    { nome: "Marca Páginas Gatinho", imagens: ["Marca Páginas Gatinho.jpg"], preco: 20 },
+    { nome: "Marca Páginas Ghost Face", imagens: ["Marca Páginas Ghost Face.jpg"], preco: 20 },
+    { nome: "Marca Páginas Hello Kitty", imagens: ["Marca Páginas Hello Kitty.jpg"], preco: 20 },
+    { nome: "Marca Páginas Noite Estrelada", imagens: ["Marca Páginas Noite Estrelada.jpg"], preco: 20 },
+    { nome: "Obras de Arte", imagens: ["Obras de Arte.jpg"], preco: 12.9 },
     {
         nome: "Photo Card",
         imagens: [
@@ -56,10 +55,10 @@ const produtos = [
         preco: 16,
         observacao: "A foto escolhida será enviada junto com o pedido."
     },
-    { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 10 },
-    { nome: "Quarteto South Park", imagens: ["Quarteto South Park.jpg"], preco: 12.90 },
-    { nome: "Snoop", imagens: ["Snoop.jpg"], preco: 10 },
-    { nome: "Trio Monstros S.A", imagens: ["Trio Monstros S A.jpg"], preco: 12.90 }
+    { nome: "Pikachu", imagens: ["Pikachu.jpg"], preco: 12.9 },
+    { nome: "Quarteto South Park", imagens: ["Quarteto South Park.jpg"], preco: 15 },
+    { nome: "Snoop", imagens: ["Snoop.jpg"], preco: 12.9 },
+    { nome: "Trio Monstros S.A", imagens: ["Trio Monstros S A.jpg"], preco: 15 }
 ];
 
 let carrinho = [];
