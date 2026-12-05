@@ -16,18 +16,18 @@ const produtos = [
     { nome: "Cartman South Park", imagens: ["Cartman South Park.jpg"], preco: 12.9 },
     { nome: "Charmander", imagens: ["Charmander.jpg"], preco: 12.9 },
     { nome: "Coraline", imagens: ["Coraline.jpg"], preco: 12.9 },
-    { nome: "Deadpool e Rainbow Dash", imagens: ["Deadpool e Rainbow Dash.png"], preco: 15 },
+    { nome: "Deadpool e Rainbow Dash", imagens: ["Deadpool e Rainbow Dash.png"], preco: 15.9 },
     { nome: "Duplinha Amigos Toy Story", imagens: ["Duplinha Amigos Toy Story.jpg"], preco: 20 },
     { nome: "Duplinha Spider Man", imagens: ["Duplinha Spider Man.jpg"], preco: 12.9 },
-    { nome: "Gatinha Marrie", imagens: ["Gatinha Marrie.jpg"], preco: 15 },
+    { nome: "Gatinha Marrie", imagens: ["Gatinha Marrie.jpg"], preco: 15.9 },
     { nome: "Gatinho Bananinha", imagens: ["Gatinho Bananinha.jpg"], preco: 12.9 },
     { nome: "Gatinho com Florzinha", imagens: ["Gatinho com Florzinha.jpg"], preco: 12.9 },
     { nome: "Gatinho Moranguinho", imagens: ["Gatinho Moranguinho.jpg"], preco: 15 },
-    { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 12.9 },
+    { nome: "Hello Kitty Musculosa", imagens: ["Hello Kitty Musculosa.jpg"], preco: 14 },
     {
         nome: "Hello Kitty Praiana",
         imagens: ["Hello Kitty Praiana.jpg", "Hello Kitty Praiana 2.jpg"],
-        preco: 15
+        preco: 16.9
     },
     { nome: "Hello Kitty Tradicional", imagens: ["Hello Kitty Tradicional.jpg"], preco: 12.9 },
     { nome: "Hello Kitty Bruxinha", imagens: ["Hello Kitty Bruxinha.jpg"], preco: 15 },
